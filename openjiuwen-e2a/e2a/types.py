@@ -26,6 +26,10 @@ class ExtensionMetadata:
     package_type: str = "extension"
     permissions: tuple[str, ...] = ()
     frontend: tuple[dict[str, Any], ...] = ()
+    desktop_pages: tuple[str, ...] = ()  # 桌面端插件可在其页面旁打开的原生页面来源 (scheme://host[:port])
+    external_links: tuple[str, ...] = ()  # 桌面端插件可直接交给系统浏览器打开的 https 来源 (https://host[:port])
+    session_files: bool = False  # 桌面端插件可在用户的代码编辑器中打开会话文件夹里的文件
+    commands: bool = False  # 桌面端插件可在用户选择的文件夹中运行用户输入的命令
 
 
 @dataclass
